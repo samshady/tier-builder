@@ -17,7 +17,7 @@ import type { Board, Tier, TierItem } from './types';
 import { DEFAULT_TIER_COLORS } from './types';
 
 import { db, initializeDatabase } from './db';
-import { decodeBoardFromUrlHash } from './utils/share';
+import { decodeBoardFromUrlHash, loadEncryptedBoardFromHash } from './utils/share';
 import { Header } from './components/Header';
 import { TierRow } from './components/TierRow';
 import { UnrankedPool } from './components/UnrankedPool';
@@ -52,8 +52,21 @@ export const App: React.FC = () => {
   // Load initial board and saved boards from IndexedDB or URL hash
   useEffect(() => {
     async function loadData() {
-      // Check if URL hash contains a shared board
+      // Check if URL hash contains a shared board (zero-knowledge #z= or direct #tier=)
       const hash = window.location.hash;
+      if (hash && hash.includes('z=')) {
+        const zPayload = hash.split('z=')[1]?.split('&')[0];
+        if (zPayload) {
+          const sharedBoard = await loadEncryptedBoardFromHash(zPayload);
+          if (sharedBoard) {
+            setBoard(sharedBoard);
+            await db.boards.put(sharedBoard);
+            const all = await db.boards.toArray();
+            setSavedBoards(all);
+            return;
+          }
+        }
+      }
       if (hash && hash.includes('tier=')) {
         const hashPayload = hash.split('tier=')[1]?.split('&')[0];
         if (hashPayload) {

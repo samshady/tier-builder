@@ -274,21 +274,117 @@ export function decodeBoardFromUrlHash(hash: string): Board | null {
   }
 }
 
+const BLOB_API_BASE = 'https://go.samshady.dev/api/blob';
+
 /**
- * Shortens a URL using da.gd with CORS support.
- * Returns null if network fails or offline.
+ * Encrypts an encoded board payload locally with a random 128-bit AES-GCM key.
+ * Pure helper exported for unit tests; key never leaves the client.
  */
-export async function shortenUrl(longUrl: string): Promise<string | null> {
+export async function encryptEncodedBoard(encoded: string): Promise<{
+  iv: string;
+  c: string;
+  keyB64: string;
+}> {
+  const rawKey = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cryptoKey = await crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, [
+    'encrypt',
+  ]);
+  const ciphertext = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv },
+    cryptoKey,
+    new TextEncoder().encode(encoded)
+  );
+  return {
+    iv: u8ToBase64Url(iv),
+    c: u8ToBase64Url(new Uint8Array(ciphertext)),
+    keyB64: u8ToBase64Url(rawKey),
+  };
+}
+
+/**
+ * Decrypts a ciphertext blob locally using the key from the URL #fragment.
+ */
+export async function decryptEncodedBoard(
+  ivB64: string,
+  cipherB64: string,
+  keyB64: string
+): Promise<string | null> {
   try {
-    const res = await fetch(`https://da.gd/s?url=${encodeURIComponent(longUrl)}`);
-    if (res.ok) {
-      const short = (await res.text()).trim();
-      if (short.startsWith('http')) return short;
-    }
-  } catch {
-    // Network failure or offline
+    const rawKey = base64UrlToU8(keyB64);
+    const iv = base64UrlToU8(ivB64);
+    const ciphertext = base64UrlToU8(cipherB64);
+    const cryptoKey = await crypto.subtle.importKey(
+      'raw',
+      rawKey as BufferSource,
+      { name: 'AES-GCM' },
+      false,
+      ['decrypt']
+    );
+    const plaintext = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: iv as BufferSource },
+      cryptoKey,
+      ciphertext as BufferSource
+    );
+    return new TextDecoder().decode(plaintext);
+  } catch (err) {
+    console.error('Failed to decrypt shared board:', err);
+    return null;
   }
-  return null;
+}
+
+/**
+ * Creates a zero-knowledge encrypted short link hosted on go.samshady.dev.
+ * Only opaque AES-GCM ciphertext is uploaded; the decryption key remains strictly
+ * inside the URL #fragment and is never transmitted to any server.
+ */
+export async function createEncryptedShortLink(board: Board): Promise<string | null> {
+  try {
+    const encoded = encodeBoardToUrlHash(board);
+    const { iv, c, keyB64 } = await encryptEncodedBoard(encoded);
+    const res = await fetch(BLOB_API_BASE, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ v: 1, iv, c }),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as { id?: string };
+    if (!data.id) return null;
+
+    const url = new URL(window.location.href);
+    url.search = '';
+    url.hash = `z=${data.id}.${keyB64}`;
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Fetches opaque ciphertext from go.samshady.dev by ID and decrypts locally
+ * using the key embedded in the URL #z=<id>.<key> fragment.
+ */
+export async function loadEncryptedBoardFromHash(zPayload: string): Promise<Board | null> {
+  try {
+    const clean = zPayload.trim();
+    const dotIdx = clean.indexOf('.');
+    if (dotIdx <= 0) return null;
+    const id = clean.slice(0, dotIdx);
+    const keyB64 = clean.slice(dotIdx + 1);
+    if (!/^[A-Za-z0-9_-]{4,32}$/.test(id) || !keyB64) return null;
+
+    const res = await fetch(`${BLOB_API_BASE}/${encodeURIComponent(id)}`);
+    if (!res.ok) return null;
+    const data = (await res.json()) as { iv?: string; c?: string };
+    if (!data.iv || !data.c) return null;
+
+    const encoded = await decryptEncodedBoard(data.iv, data.c, keyB64);
+    if (!encoded) return null;
+    return decodeBoardFromUrlHash(encoded);
+  } catch (err) {
+    console.error('Failed to load encrypted board:', err);
+    return null;
+  }
 }
 
 /**

@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Download, Link2, FileJson, Check, X, Sparkles } from 'lucide-react';
 import type { Board } from '../types';
-import { exportBoardToPng, exportBoardToJson, encodeBoardToUrlHash, shortenUrl } from '../utils/share';
+import { exportBoardToPng, exportBoardToJson, encodeBoardToUrlHash, createEncryptedShortLink } from '../utils/share';
 
 interface ExportModalProps {
   board: Board;
@@ -60,7 +60,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
     setIsShortening(true);
     try {
-      const result = await shortenUrl(directShareUrl);
+      const result = await createEncryptedShortLink(board);
       if (result) {
         setShortUrl(result);
         await navigator.clipboard.writeText(result);
@@ -159,7 +159,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
             {/* Quick Short Link Generator */}
             <div className="pt-2 border-t border-[#313244]/60 flex items-center justify-between text-xs">
-              <span className="text-[#6c7086]">Want a short 20-character link?</span>
+              <span className="text-[#6c7086]">Want a short encrypted link? (Zero-knowledge)</span>
               <button
                 type="button"
                 onClick={handleCreateShortLink}
