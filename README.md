@@ -1,9 +1,9 @@
 # TierCraft: Modern Local-First Tier List Maker
 
-> **Live Application:** [https://samshady.github.io/tier-builder/](https://samshady.github.io/tier-builder/)  
+> **Live Application:** [https://tier.samshady.dev/](https://tier.samshady.dev/)  
 > **Source Repository:** [https://github.com/samshady/tier-builder](https://github.com/samshady/tier-builder)
 
-A fast, tactile, client-side tier list maker designed for modern web browsers and hosted on GitHub Pages. Built with Vite, React, TypeScript, Tailwind CSS, and `@dnd-kit`.
+A fast, tactile, client-side tier list maker designed for modern web browsers and hosted on Cloudflare Workers Static Assets. Built with Vite, React, TypeScript, Tailwind CSS, and `@dnd-kit`.
 
 
 ## Key Features
@@ -12,10 +12,10 @@ A fast, tactile, client-side tier list maker designed for modern web browsers an
 - **Dual Item Types**: Rank both uploaded images (with automatic client-side WebP compression) and custom text cards with tags and accent colors.
 - **1v1 Gauntlet Mode**: Binary comparison ranking ("Which is better?") to automatically position and distribute unranked items across tiers.
 - **2x Retina PNG Export**: Crisp screenshot export using `html-to-image` without blurry watermarks.
-- **Compressed URL State Sharing**: Share templates or finished lists via compact URL hash links powered by `lz-string`.
+- **Zero-Knowledge Encrypted Short Links**: Share templates or finished lists via compact compressed URL hashes (`fflate`) or end-to-end 128-bit AES-GCM encrypted short links (`#z=<id>.<key>`) where the decryption key never leaves the browser.
 - **Saved Boards & Templates**: Switch between multiple saved boards or jump straight into starter templates (Programming Languages, Blank Canvas).
 - **Mobile & Touch Friendly**: Smooth drag-and-drop with activation distance protection for mobile scrolling.
-- **GitHub Pages Ready**: Zero backend required, pre-configured with relative base paths and an automated GitHub Actions deployment pipeline.
+- **Cloudflare Workers Ready**: Deployed on an isolated subdomain (`tier.samshady.dev`) with strict CSP headers and immutable edge asset caching.
 
 ## Getting Started
 
@@ -29,16 +29,14 @@ npm run dev
 # Run quality test suite
 npm test
 
-# Build for production
-npm run build
+# Deploy to tier.samshady.dev (Cloudflare Workers Static Assets)
+npm run deploy
 ```
 
-## Hosting on GitHub Pages
+## Hosting on Cloudflare Workers
 
-1. Push this repository to GitHub.
-2. In your repository settings, go to **Settings > Pages**.
-3. Under **Build and deployment > Source**, select **GitHub Actions**.
-4. Pushing to the `main` branch will automatically trigger the deployment workflow in `.github/workflows/deploy.yml`.
+1. Configure `wrangler.jsonc` with your target subdomain.
+2. Run `npm run deploy` to execute tests, build `dist/`, and publish static assets with strict `_headers` and `robots.txt`.
 
 ## Quality Constraints
 
