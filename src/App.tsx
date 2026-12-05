@@ -606,7 +606,7 @@ export const App: React.FC = () => {
       <footer className="border-t border-[#313244] py-4 text-center text-xs text-[#6c7086] font-mono flex items-center justify-center gap-2">
         <span>TierCraft</span>
         <span>•</span>
-        <span>Created by <a href="https://github.com/samshady" target="_blank" rel="noopener noreferrer" className="text-[#cba6f7] hover:underline font-semibold">Sam Shady</a></span>
+        <span>Created by <span className="text-[#cba6f7] font-semibold">Sam Shady</span></span>
       </footer>
 
     </div>
