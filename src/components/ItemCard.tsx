@@ -89,7 +89,7 @@ export const ItemCard: React.FC<ItemCardProps> = ({
               >
                 {item.title}
               </span>
-              <GripVertical className="w-3.5 h-3.5 text-[#6c7086] opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+              <GripVertical className="w-3.5 h-3.5 text-[#9399b2] opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" aria-hidden="true" />
             </div>
 
             <div className="flex items-center justify-between gap-1 mt-1">
@@ -98,47 +98,53 @@ export const ItemCard: React.FC<ItemCardProps> = ({
                   {item.tag}
                 </span>
               ) : <span />}
-
-              {/* In-card Action icons for text cards */}
-              {!isOverlay && (
-                <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0">
-                  <button
-                    type="button"
-                    onPointerDown={(e) => e.stopPropagation()}
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setIsLocalExpanded(!isLocalExpanded);
-                    }}
-                    title={isLocalExpanded ? 'Collapse card' : 'Expand card text'}
-                    className="w-5 h-5 rounded bg-[#11111b]/80 text-[#a6adc8] hover:text-[#cba6f7] hover:bg-[#313244] flex items-center justify-center transition-colors"
-                  >
-                    {isLocalExpanded ? (
-                      <Minimize2 className="w-3 h-3" />
-                    ) : (
-                      <Maximize2 className="w-3 h-3" />
-                    )}
-                  </button>
-
-                  {onInspect && (
-                    <button
-                      type="button"
-                      onPointerDown={(e) => e.stopPropagation()}
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onInspect(item);
-                      }}
-                      title="Inspect and edit details"
-                      className="w-5 h-5 rounded bg-[#11111b]/80 text-[#a6adc8] hover:text-[#cba6f7] hover:bg-[#313244] flex items-center justify-center transition-colors"
-                    >
-                      <Edit3 className="w-3 h-3" />
-                    </button>
-                  )}
-                </div>
-              )}
             </div>
           </div>
         )}
       </div>
+
+      {/* Sibling Action Icons for text cards (kept outside role="button" drag surface) */}
+      {item.type !== 'image' && !isOverlay && (
+        <div
+          className={`absolute z-20 flex items-center gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity ${
+            isTextExpanded ? 'bottom-2.5 right-3' : 'bottom-1.5 right-3'
+          }`}
+        >
+          <button
+            type="button"
+            onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsLocalExpanded(!isLocalExpanded);
+            }}
+            aria-label={isLocalExpanded ? `Collapse ${item.title}` : `Expand ${item.title}`}
+            title={isLocalExpanded ? 'Collapse card' : 'Expand card text'}
+            className="w-5 h-5 rounded bg-[#11111b]/80 text-[#a6adc8] hover:text-[#cba6f7] hover:bg-[#313244] flex items-center justify-center transition-colors"
+          >
+            {isLocalExpanded ? (
+              <Minimize2 className="w-3 h-3" aria-hidden="true" />
+            ) : (
+              <Maximize2 className="w-3 h-3" aria-hidden="true" />
+            )}
+          </button>
+
+          {onInspect && (
+            <button
+              type="button"
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                onInspect(item);
+              }}
+              aria-label={`Inspect and edit ${item.title}`}
+              title="Inspect and edit details"
+              className="w-5 h-5 rounded bg-[#11111b]/80 text-[#a6adc8] hover:text-[#cba6f7] hover:bg-[#313244] flex items-center justify-center transition-colors"
+            >
+              <Edit3 className="w-3 h-3" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Delete button */}
       {onDelete && !isOverlay && (
@@ -149,10 +155,11 @@ export const ItemCard: React.FC<ItemCardProps> = ({
             e.stopPropagation();
             onDelete(item.id);
           }}
+          aria-label={`Remove ${item.title}`}
           title="Remove item"
-          className="absolute top-1 right-1 z-20 w-5 h-5 rounded-full bg-[#11111b]/80 text-[#f38ba8] opacity-0 group-hover:opacity-100 hover:bg-[#f38ba8] hover:text-[#11111b] flex items-center justify-center transition-all duration-150"
+          className="absolute top-1 right-1 z-20 w-5 h-5 rounded-full bg-[#11111b]/80 text-[#f38ba8] opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 hover:bg-[#f38ba8] hover:text-[#11111b] flex items-center justify-center transition-all duration-150"
         >
-          <X className="w-3 h-3" />
+          <X className="w-3 h-3" aria-hidden="true" />
         </button>
       )}
 

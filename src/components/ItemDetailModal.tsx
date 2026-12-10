@@ -1,7 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { X, Trash2, Check, Copy, ArrowRight, Palette, Tag as TagIcon, FileText } from 'lucide-react';
 import type { TierItem, Tier } from '../types';
 import { DEFAULT_TIER_COLORS } from '../types';
+import { getReadableTextColor } from '../utils/color';
 
 interface ItemDetailModalProps {
   isOpen: boolean;
@@ -14,8 +15,11 @@ interface ItemDetailModalProps {
   onMoveToTier: (itemId: string, targetTierId: string) => void;
 }
 
-export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
-  isOpen,
+interface ItemDetailModalContentProps extends Omit<ItemDetailModalProps, 'isOpen' | 'item'> {
+  item: TierItem;
+}
+
+const ItemDetailModalContent: React.FC<ItemDetailModalContentProps> = ({
   item,
   tiers,
   currentTierId,
@@ -24,21 +28,10 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
   onDeleteItem,
   onMoveToTier,
 }) => {
-  const [title, setTitle] = useState('');
-  const [tag, setTag] = useState('');
-  const [color, setColor] = useState('#cba6f7');
+  const [title, setTitle] = useState(item.title || '');
+  const [tag, setTag] = useState(item.tag || '');
+  const [color, setColor] = useState(item.color || '#cba6f7');
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (item) {
-      setTitle(item.title || '');
-      setTag(item.tag || '');
-      setColor(item.color || '#cba6f7');
-      setCopied(false);
-    }
-  }, [item]);
-
-  if (!isOpen || !item) return null;
 
   const handleCopyText = async () => {
     try {
@@ -61,22 +54,27 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="item-detail-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in"
+    >
       <div className="relative w-full max-w-lg bg-[#1e1e2e] border border-[#313244] rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
         <div className="p-4 md:p-5 border-b border-[#313244] flex items-center justify-between bg-[#181825]/60">
           <div className="flex items-center gap-2.5">
             <div
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-bold bg-[#181825] text-[#cdd6f4] border border-[#313244]"
               style={{
-                backgroundColor: item.type === 'text' ? color : '#313244',
-                color: '#11111b',
+                borderLeftWidth: item.type === 'text' ? '4px' : undefined,
+                borderLeftColor: item.type === 'text' ? color : undefined,
               }}
             >
               {item.type === 'image' ? 'IMG' : 'TXT'}
             </div>
             <div>
-              <h2 className="font-display font-bold text-base md:text-lg text-[#cdd6f4]">
+              <h2 id="item-detail-modal-title" className="font-display font-bold text-base md:text-lg text-[#cdd6f4]">
                 Item Details
               </h2>
               <p className="text-xs text-[#a6adc8]">
@@ -87,9 +85,10 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close item details"
             className="p-1.5 rounded-lg text-[#a6adc8] hover:text-[#cdd6f4] hover:bg-[#313244] transition-colors"
           >
-            <X className="w-5 h-5" />
+            <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -110,7 +109,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label htmlFor="item-title-field" className="text-xs font-semibold text-[#cdd6f4] flex items-center gap-1.5">
-                <FileText className="w-3.5 h-3.5 text-[#cba6f7]" />
+                <FileText className="w-3.5 h-3.5 text-[#cba6f7]" aria-hidden="true" />
                 Full Title / Content
               </label>
               <button
@@ -118,7 +117,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                 onClick={handleCopyText}
                 className="text-[11px] text-[#a6adc8] hover:text-[#cba6f7] flex items-center gap-1 transition-colors px-2 py-0.5 rounded bg-[#181825] border border-[#313244]"
               >
-                {copied ? <Check className="w-3 h-3 text-[#a6e3a1]" /> : <Copy className="w-3 h-3" />}
+                {copied ? <Check className="w-3 h-3 text-[#a6e3a1]" aria-hidden="true" /> : <Copy className="w-3 h-3" aria-hidden="true" />}
                 <span>{copied ? 'Copied' : 'Copy Text'}</span>
               </button>
             </div>
@@ -128,9 +127,9 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Enter full item text..."
-              className="w-full bg-[#181825] border border-[#313244] focus:border-[#cba6f7] rounded-xl p-3 text-sm text-[#cdd6f4] placeholder-[#585b70] outline-none transition-colors leading-relaxed"
+              className="w-full bg-[#181825] border border-[#313244] focus:border-[#cba6f7] rounded-xl p-3 text-sm text-[#cdd6f4] placeholder-[#9399b2] outline-none transition-colors leading-relaxed"
             />
-            <div className="mt-1 text-[11px] text-[#6c7086] text-right">
+            <div className="mt-1 text-[11px] text-[#9399b2] text-right">
               {title.length} characters
             </div>
           </div>
@@ -138,7 +137,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
           {/* Tag Field */}
           <div>
             <label htmlFor="item-tag-field" className="block text-xs font-semibold text-[#cdd6f4] mb-1.5 flex items-center gap-1.5">
-              <TagIcon className="w-3.5 h-3.5 text-[#89b4fa]" />
+              <TagIcon className="w-3.5 h-3.5 text-[#89b4fa]" aria-hidden="true" />
               Category Tag (Optional)
             </label>
             <input
@@ -147,7 +146,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
               value={tag}
               onChange={(e) => setTag(e.target.value)}
               placeholder="e.g. Band, Movie, Concept"
-              className="w-full bg-[#181825] border border-[#313244] focus:border-[#cba6f7] rounded-xl px-3 py-2 text-sm text-[#cdd6f4] placeholder-[#585b70] outline-none transition-colors"
+              className="w-full bg-[#181825] border border-[#313244] focus:border-[#cba6f7] rounded-xl px-3 py-2 text-sm text-[#cdd6f4] placeholder-[#9399b2] outline-none transition-colors"
             />
           </div>
 
@@ -155,7 +154,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
           {item.type === 'text' && (
             <div>
               <label className="block text-xs font-semibold text-[#cdd6f4] mb-2 flex items-center gap-1.5">
-                <Palette className="w-3.5 h-3.5 text-[#fab387]" />
+                <Palette className="w-3.5 h-3.5 text-[#fab387]" aria-hidden="true" />
                 Accent Color
               </label>
               <div className="flex flex-wrap items-center gap-2">
@@ -164,6 +163,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                     key={col}
                     type="button"
                     onClick={() => setColor(col)}
+                    aria-label={`Set accent color to ${col}`}
                     style={{ backgroundColor: col }}
                     className={`w-7 h-7 rounded-lg transition-transform ${
                       color === col ? 'ring-2 ring-white scale-110 shadow-md' : 'hover:scale-105 opacity-80'
@@ -173,6 +173,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                 <input
                   type="color"
                   value={color}
+                  aria-label="Custom accent color"
                   onChange={(e) => setColor(e.target.value)}
                   className="w-8 h-8 cursor-pointer bg-transparent rounded border border-[#313244]"
                   title="Custom hex color"
@@ -184,7 +185,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
           {/* Move to Tier Selector */}
           <div>
             <label className="block text-xs font-semibold text-[#cdd6f4] mb-2 flex items-center gap-1.5">
-              <ArrowRight className="w-3.5 h-3.5 text-[#a6e3a1]" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#a6e3a1]" aria-hidden="true" />
               Move to Tier
             </label>
             <div className="flex flex-wrap gap-2">
@@ -206,7 +207,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
                   onClick={() => onMoveToTier(item.id, tier.id)}
                   style={{
                     backgroundColor: currentTierId === tier.id ? tier.color : '#181825',
-                    color: currentTierId === tier.id ? '#11111b' : '#cdd6f4',
+                    color: currentTierId === tier.id ? getReadableTextColor(tier.color) : '#cdd6f4',
                     borderColor: tier.color,
                   }}
                   className={`tactile-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all border ${
@@ -230,7 +231,7 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
             }}
             className="tactile-btn px-3.5 py-2 text-xs font-semibold text-[#f38ba8] hover:bg-[#f38ba8]/10 border border-[#f38ba8]/30 rounded-xl flex items-center gap-1.5 transition-colors"
           >
-            <Trash2 className="w-3.5 h-3.5" />
+            <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Delete Item</span>
           </button>
 
@@ -254,4 +255,14 @@ export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
       </div>
     </div>
   );
+};
+
+export const ItemDetailModal: React.FC<ItemDetailModalProps> = ({
+  isOpen,
+  item,
+  ...rest
+}) => {
+  if (!isOpen || !item) return null;
+
+  return <ItemDetailModalContent key={item.id} item={item} {...rest} />;
 };

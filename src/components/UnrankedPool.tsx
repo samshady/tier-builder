@@ -175,9 +175,10 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
         {/* Action Buttons Toolbar */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Quick inline text adder */}
-          <form onSubmit={handleQuickAdd} className="flex items-center gap-1 flex-1 sm:flex-initial">
+          <form onSubmit={handleQuickAdd} className="flex items-center gap-1 flex-1 sm:flex-initial min-w-0">
             <input
               type="text"
+              aria-label="Add a new text option"
               placeholder="Type option and hit Enter..."
               value={quickAddInput}
               onChange={(e) => setQuickAddInput(e.target.value)}
@@ -187,10 +188,11 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
             <button
               type="submit"
               disabled={!quickAddInput.trim()}
+              aria-label="Add text card"
               title="Add text card"
               className="tactile-btn p-2 bg-[#a6e3a1] hover:bg-[#94e2d5] text-[#11111b] rounded-lg disabled:opacity-30 disabled:hover:bg-[#a6e3a1]"
             >
-              <Plus className="w-4 h-4" />
+              <Plus className="w-4 h-4" aria-hidden="true" />
             </button>
           </form>
 
@@ -198,10 +200,11 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
           <button
             type="button"
             onClick={() => setShowBatchModal(true)}
+            aria-label="Bulk add multiple text options"
             title="Batch add multiple text options"
             className="tactile-btn text-xs font-semibold px-2.5 py-2 bg-[#313244] hover:bg-[#45475a] text-[#cdd6f4] rounded-lg border border-[#45475a] flex items-center gap-1.5"
           >
-            <ListPlus className="w-4 h-4 text-[#fab387]" />
+            <ListPlus className="w-4 h-4 text-[#fab387]" aria-hidden="true" />
             <span className="hidden sm:inline">Bulk Text</span>
           </button>
 
@@ -229,17 +232,19 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
           <button
             type="button"
             onClick={() => setShowUrlModal(true)}
+            aria-label="Add image or GIF from web link"
             title="Add image or GIF from web link"
             className="tactile-btn p-2 bg-[#313244] hover:bg-[#45475a] text-[#a6adc8] hover:text-[#cdd6f4] rounded-lg border border-[#45475a]"
           >
-            <Link className="w-4 h-4" />
+            <Link className="w-4 h-4" aria-hidden="true" />
           </button>
 
           {/* Search bar */}
           <div className="relative w-36 sm:w-44">
-            <Search className="w-3.5 h-3.5 text-[#6c7086] absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[#9399b2] absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
               type="text"
+              aria-label="Filter unranked items"
               placeholder="Filter..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -254,7 +259,7 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
               onClick={onStartGauntlet}
               className="tactile-btn text-xs font-semibold px-3 py-2 bg-[#cba6f7] hover:bg-[#b4befe] text-[#11111b] rounded-lg flex items-center gap-1.5 shadow-sm"
             >
-              <Sparkles className="w-4 h-4" />
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
               <span>1v1 Gauntlet</span>
             </button>
           )}
@@ -264,10 +269,11 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
             type="button"
             onClick={onShufflePool}
             disabled={items.length === 0}
+            aria-label="Shuffle unranked items"
             title="Shuffle unranked items"
             className="tactile-btn p-2 bg-[#181825] hover:bg-[#313244] text-[#a6adc8] hover:text-[#cdd6f4] rounded-lg border border-[#313244] disabled:opacity-30"
           >
-            <Shuffle className="w-4 h-4" />
+            <Shuffle className="w-4 h-4" aria-hidden="true" />
           </button>
 
           {/* Clear pool */}
@@ -275,10 +281,11 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
             type="button"
             onClick={onClearPool}
             disabled={items.length === 0}
+            aria-label="Remove all unranked items"
             title="Remove all unranked items"
             className="tactile-btn p-2 bg-[#181825] hover:bg-[#313244] text-[#a6adc8] hover:text-[#f38ba8] rounded-lg border border-[#313244] disabled:opacity-30"
           >
-            <Trash className="w-4 h-4" />
+            <Trash className="w-4 h-4" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -331,8 +338,8 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
         </SortableContext>
 
         {items.length === 0 && (
-          <div className="w-full py-8 flex flex-col items-center justify-center text-center gap-2 text-[#6c7086]">
-            <Upload className="w-8 h-8 opacity-40" />
+          <div className="w-full py-8 flex flex-col items-center justify-center text-center gap-2 text-[#9399b2]">
+            <Upload className="w-8 h-8 opacity-40" aria-hidden="true" />
             <p className="text-sm font-medium">No items in the pool</p>
             <p className="text-xs text-[#a6adc8]">
               Type options above, upload images/GIFs, or paste images directly with Ctrl+V.
@@ -341,7 +348,7 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
         )}
 
         {items.length > 0 && filteredItems.length === 0 && (
-          <div className="w-full py-8 text-center text-xs text-[#6c7086]">
+          <div className="w-full py-8 text-center text-xs text-[#9399b2]">
             No items matching "{searchQuery}"
           </div>
         )}

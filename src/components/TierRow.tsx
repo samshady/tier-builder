@@ -78,7 +78,10 @@ export const TierRow: React.FC<TierRowProps> = ({
         ) : (
           <button
             type="button"
-            onClick={() => setIsEditingLabel(true)}
+            onClick={() => {
+              setLabelInput(tier.label);
+              setIsEditingLabel(true);
+            }}
             title="Click to rename tier"
             className="font-display font-black text-xl md:text-2xl text-[#11111b] drop-shadow-sm hover:scale-105 active:scale-95 transition-transform truncate max-w-full px-2"
           >
@@ -91,10 +94,11 @@ export const TierRow: React.FC<TierRowProps> = ({
           <button
             type="button"
             onClick={() => setShowColorPicker(!showColorPicker)}
+            aria-label={`Change color for tier ${tier.label}`}
             title="Change tier color"
             className="w-7 h-7 rounded-full bg-[#11111b]/30 hover:bg-[#11111b]/50 text-[#11111b] flex items-center justify-center transition-colors"
           >
-            <Palette className="w-3.5 h-3.5" />
+            <Palette className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
 
           {showColorPicker && (
@@ -103,6 +107,7 @@ export const TierRow: React.FC<TierRowProps> = ({
                 <button
                   key={col}
                   type="button"
+                  aria-label={`Set tier color to ${col}`}
                   onClick={() => {
                     onUpdateTier(tier.id, { color: col });
                     setShowColorPicker(false);
@@ -114,6 +119,7 @@ export const TierRow: React.FC<TierRowProps> = ({
               <div className="col-span-3 pt-1 border-t border-[#313244]">
                 <input
                   type="color"
+                  aria-label={`Custom color for tier ${tier.label}`}
                   value={tier.color}
                   onChange={(e) => onUpdateTier(tier.id, { color: e.target.value })}
                   className="w-full h-6 cursor-pointer bg-transparent rounded"
@@ -144,7 +150,7 @@ export const TierRow: React.FC<TierRowProps> = ({
         </SortableContext>
 
         {items.length === 0 && (
-          <div className="w-full h-full min-h-[64px] flex items-center justify-center text-xs text-[#6c7086] border border-dashed border-[#313244] rounded-lg pointer-events-none">
+          <div className="w-full h-full min-h-[64px] flex items-center justify-center text-xs text-[#9399b2] border border-dashed border-[#313244] rounded-lg pointer-events-none">
             Drop items here
           </div>
         )}
@@ -156,38 +162,42 @@ export const TierRow: React.FC<TierRowProps> = ({
           type="button"
           onClick={() => onMoveTier(tier.id, 'up')}
           disabled={isFirst}
+          aria-label={`Move tier ${tier.label} up`}
           title="Move tier up"
           className="p-1.5 rounded text-[#a6adc8] hover:text-[#cdd6f4] hover:bg-[#313244] disabled:opacity-25 disabled:hover:bg-transparent transition-colors"
         >
-          <ChevronUp className="w-4 h-4" />
+          <ChevronUp className="w-4 h-4" aria-hidden="true" />
         </button>
 
         <button
           type="button"
           onClick={() => onMoveTier(tier.id, 'down')}
           disabled={isLast}
+          aria-label={`Move tier ${tier.label} down`}
           title="Move tier down"
           className="p-1.5 rounded text-[#a6adc8] hover:text-[#cdd6f4] hover:bg-[#313244] disabled:opacity-25 disabled:hover:bg-transparent transition-colors"
         >
-          <ChevronDown className="w-4 h-4" />
+          <ChevronDown className="w-4 h-4" aria-hidden="true" />
         </button>
 
         <button
           type="button"
           onClick={() => onClearTier(tier.id)}
+          aria-label={`Return items in tier ${tier.label} to unranked pool`}
           title="Return items to unranked pool"
           className="p-1.5 rounded text-[#a6adc8] hover:text-[#fab387] hover:bg-[#313244] transition-colors"
         >
-          <RotateCcw className="w-3.5 h-3.5" />
+          <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
 
         <button
           type="button"
           onClick={() => onDeleteTier(tier.id)}
+          aria-label={`Delete tier ${tier.label}`}
           title="Delete tier"
           className="p-1.5 rounded text-[#a6adc8] hover:text-[#f38ba8] hover:bg-[#313244] transition-colors"
         >
-          <Trash2 className="w-3.5 h-3.5" />
+          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
         </button>
       </div>
     </div>

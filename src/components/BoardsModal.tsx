@@ -50,18 +50,24 @@ export const BoardsModal: React.FC<BoardsModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#11111b]/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="boards-modal-title"
+      className="fixed inset-0 z-50 bg-[#11111b]/85 backdrop-blur-md flex items-center justify-center p-4"
+    >
       <div className="bg-[#1e1e2e] border border-[#313244] rounded-2xl p-6 md:p-8 w-full max-w-xl shadow-2xl flex flex-col gap-5 relative max-h-[85vh]">
         <button
           type="button"
           onClick={onClose}
+          aria-label="Close boards modal"
           className="absolute top-4 right-4 p-2 text-[#a6adc8] hover:text-[#cdd6f4] rounded-lg hover:bg-[#313244] transition-colors"
         >
-          <X className="w-5 h-5" />
+          <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
         <div className="flex flex-col gap-1">
-          <h2 className="font-display font-extrabold text-2xl text-[#cdd6f4]">
+          <h2 id="boards-modal-title" className="font-display font-extrabold text-2xl text-[#cdd6f4]">
             Saved Boards & Templates
           </h2>
           <p className="text-xs text-[#a6adc8]">
@@ -105,7 +111,7 @@ export const BoardsModal: React.FC<BoardsModalProps> = ({
 
         {/* Saved Boards List */}
         <div className="flex flex-col gap-2 overflow-y-auto pr-1">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-[#6c7086] font-semibold">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-[#9399b2] font-semibold">
             Your Local Boards
           </span>
           {savedBoards.map((board) => {
@@ -140,7 +146,7 @@ export const BoardsModal: React.FC<BoardsModalProps> = ({
                         </span>
                       )}
                     </div>
-                    <div className="text-xs text-[#6c7086] font-mono">
+                    <div className="text-xs text-[#a6adc8] font-mono">
                       {itemCount} items | {board.tiers.length} tiers
                     </div>
                   </div>
@@ -150,10 +156,11 @@ export const BoardsModal: React.FC<BoardsModalProps> = ({
                   <button
                     type="button"
                     onClick={() => onDeleteBoard(board.id)}
+                    aria-label={`Delete board ${board.title}`}
                     title="Delete saved board"
-                    className="p-2 text-[#6c7086] hover:text-[#f38ba8] rounded-lg transition-colors"
+                    className="p-2 text-[#9399b2] hover:text-[#f38ba8] rounded-lg transition-colors"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-4 h-4" aria-hidden="true" />
                   </button>
                 )}
               </div>
@@ -163,7 +170,7 @@ export const BoardsModal: React.FC<BoardsModalProps> = ({
 
         {/* Starter Templates */}
         <div className="flex flex-col gap-2 pt-2 border-t border-[#313244]">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-[#6c7086] font-semibold">
+          <span className="text-[11px] font-mono uppercase tracking-wider text-[#9399b2] font-semibold">
             Starter Templates
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -186,7 +193,7 @@ export const BoardsModal: React.FC<BoardsModalProps> = ({
                 <div className="font-display font-bold text-xs text-[#cdd6f4]">
                   {tpl.title}
                 </div>
-                <div className="text-[11px] text-[#6c7086] font-mono">
+                <div className="text-[11px] text-[#9399b2] font-mono">
                   {Object.keys(tpl.items).length} items included
                 </div>
               </button>

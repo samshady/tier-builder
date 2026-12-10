@@ -17,7 +17,7 @@ export const StatsBar: React.FC<StatsBarProps> = ({ tiers, unrankedCount }) => {
     <div className="bg-[#181825] border border-[#313244] rounded-xl p-3 flex flex-col gap-2">
       <div className="flex items-center justify-between text-xs">
         <span className="font-medium text-[#a6adc8]">Board Distribution</span>
-        <span className="font-mono text-[#6c7086]">
+        <span className="font-mono text-[#9399b2]">
           {totalRanked} ranked ({Math.round((totalRanked / (grandTotal || 1)) * 100)}% complete)
         </span>
       </div>
@@ -55,8 +55,8 @@ export const StatsBar: React.FC<StatsBarProps> = ({ tiers, unrankedCount }) => {
         ))}
         {unrankedCount > 0 && (
           <div className="flex items-center gap-1.5 bg-[#1e1e2e] px-2 py-0.5 rounded border border-[#313244]">
-            <span className="w-2 h-2 rounded-full inline-block bg-[#6c7086]" />
-            <span className="text-[#6c7086]">Unranked:</span>
+            <span className="w-2 h-2 rounded-full inline-block bg-[#9399b2]" />
+            <span className="text-[#9399b2]">Unranked:</span>
             <span className="text-[#a6adc8]">{unrankedCount}</span>
           </div>
         )}

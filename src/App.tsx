@@ -505,7 +505,7 @@ export const App: React.FC = () => {
             })}
 
             {board.tiers.length === 0 && (
-              <div className="py-12 text-center text-[#6c7086] border border-dashed border-[#313244] rounded-xl flex flex-col items-center justify-center gap-2">
+              <div className="py-12 text-center text-[#9399b2] border border-dashed border-[#313244] rounded-xl flex flex-col items-center justify-center gap-2">
                 <p>No tiers on this board.</p>
                 <button
                   type="button"
@@ -592,6 +592,7 @@ export const App: React.FC = () => {
 
       {inspectingItem && (
         <ItemDetailModal
+          key={inspectingItem.id}
           isOpen={Boolean(inspectingItem)}
           item={inspectingItem}
           tiers={board.tiers}
@@ -603,7 +604,7 @@ export const App: React.FC = () => {
         />
       )}
 
-      <footer className="border-t border-[#313244] py-4 text-center text-xs text-[#6c7086] font-mono flex items-center justify-center gap-2">
+      <footer className="border-t border-[#313244] py-4 text-center text-xs text-[#9399b2] font-mono flex items-center justify-center gap-2">
         <span>TierCraft</span>
         <span>•</span>
         <span>Created by <span className="text-[#cba6f7] font-semibold">Sam Shady</span></span>

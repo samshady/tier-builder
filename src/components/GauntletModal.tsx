@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import confetti from 'canvas-confetti';
 import { Sparkles, X, Trophy } from 'lucide-react';
 import type { TierItem, Tier } from '../types';
+import { getReadableTextColor } from '../utils/color';
 
 
 interface GauntletModalProps {
@@ -75,14 +76,20 @@ export const GauntletModal: React.FC<GauntletModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#11111b]/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="gauntlet-modal-title"
+      className="fixed inset-0 z-50 bg-[#11111b]/85 backdrop-blur-md flex items-center justify-center p-4"
+    >
       <div className="bg-[#1e1e2e] border border-[#313244] rounded-2xl p-6 md:p-8 w-full max-w-2xl shadow-2xl flex flex-col gap-6 relative">
         <button
           type="button"
           onClick={onClose}
+          aria-label="Close gauntlet modal"
           className="absolute top-4 right-4 p-2 text-[#a6adc8] hover:text-[#cdd6f4] rounded-lg hover:bg-[#313244] transition-colors"
         >
-          <X className="w-5 h-5" />
+          <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
         {/* Modal Header */}
@@ -93,7 +100,7 @@ export const GauntletModal: React.FC<GauntletModalProps> = ({
               Rapid 1v1 Gauntlet
             </span>
           </div>
-          <h2 className="font-display font-extrabold text-2xl md:text-3xl text-[#cdd6f4]">
+          <h2 id="gauntlet-modal-title" className="font-display font-extrabold text-2xl md:text-3xl text-[#cdd6f4]">
             {isFinished ? 'Gauntlet Complete' : 'Which item ranks higher?'}
           </h2>
           {!isFinished && (
@@ -123,7 +130,7 @@ export const GauntletModal: React.FC<GauntletModalProps> = ({
                   className="w-24 h-24 rounded-lg flex items-center justify-center p-3 font-display font-bold text-center text-sm"
                   style={{
                     backgroundColor: currentItem.color || '#cba6f7',
-                    color: '#11111b',
+                    color: getReadableTextColor(currentItem.color || '#cba6f7'),
                   }}
                 >
                   {currentItem.title}
@@ -158,7 +165,7 @@ export const GauntletModal: React.FC<GauntletModalProps> = ({
                   className="w-24 h-24 rounded-lg flex items-center justify-center p-3 font-display font-bold text-center text-sm"
                   style={{
                     backgroundColor: comparisonItem.color || '#cba6f7',
-                    color: '#11111b',
+                    color: getReadableTextColor(comparisonItem.color || '#cba6f7'),
                   }}
                 >
                   {comparisonItem.title}

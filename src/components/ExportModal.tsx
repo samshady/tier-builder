@@ -82,18 +82,24 @@ export const ExportModal: React.FC<ExportModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#11111b]/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="export-modal-title"
+      className="fixed inset-0 z-50 bg-[#11111b]/85 backdrop-blur-md flex items-center justify-center p-4"
+    >
       <div className="bg-[#1e1e2e] border border-[#313244] rounded-2xl p-6 md:p-8 w-full max-w-lg shadow-2xl flex flex-col gap-6 relative">
         <button
           type="button"
           onClick={onClose}
+          aria-label="Close export modal"
           className="absolute top-4 right-4 p-2 text-[#a6adc8] hover:text-[#cdd6f4] rounded-lg hover:bg-[#313244] transition-colors"
         >
-          <X className="w-5 h-5" />
+          <X className="w-5 h-5" aria-hidden="true" />
         </button>
 
         <div className="flex flex-col gap-1 text-center">
-          <h2 className="font-display font-extrabold text-2xl text-[#cdd6f4]">
+          <h2 id="export-modal-title" className="font-display font-extrabold text-2xl text-[#cdd6f4]">
             Export & Share
           </h2>
           <p className="text-xs text-[#a6adc8]">
@@ -117,7 +123,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 <div className="font-display font-bold text-sm text-[#cdd6f4]">
                   Download High-Res PNG
                 </div>
-                <div className="text-xs text-[#6c7086]">
+                <div className="text-xs text-[#9399b2]">
                   Pixel-perfect image for Twitter, Discord, and Reddit
                 </div>
               </div>
@@ -141,7 +147,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                       {directShareUrl.length} chars
                     </span>
                   </div>
-                  <div className="text-xs text-[#6c7086]">
+                  <div className="text-xs text-[#9399b2]">
                     Compressed client-side hash, 100% serverless
                   </div>
                 </div>
@@ -159,7 +165,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
             {/* Quick Short Link Generator */}
             <div className="pt-2 border-t border-[#313244]/60 flex items-center justify-between text-xs">
-              <span className="text-[#6c7086]">Want a short encrypted link? (Zero-knowledge)</span>
+              <span className="text-[#9399b2]">Want a short encrypted link? (Zero-knowledge)</span>
               <button
                 type="button"
                 onClick={handleCreateShortLink}
@@ -195,7 +201,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 <div className="font-display font-bold text-sm text-[#cdd6f4]">
                   Backup as JSON
                 </div>
-                <div className="text-xs text-[#6c7086]">
+                <div className="text-xs text-[#9399b2]">
                   Full portable file format (.tier.json)
                 </div>
               </div>
