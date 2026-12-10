@@ -175,22 +175,21 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
         {/* Action Buttons Toolbar */}
         <div className="flex flex-wrap items-center gap-2">
           {/* Quick inline text adder */}
-          <form onSubmit={handleQuickAdd} className="flex items-center gap-1 flex-1 sm:flex-initial min-w-0">
+          <form onSubmit={handleQuickAdd} className="flex items-center gap-1.5 w-full sm:w-auto min-w-0">
             <input
               type="text"
               aria-label="Add a new text option"
               placeholder="Type option and hit Enter..."
               value={quickAddInput}
               onChange={(e) => setQuickAddInput(e.target.value)}
-              className="bg-[#181825] border border-[#313244] focus:border-[#cba6f7] text-xs text-[#cdd6f4] rounded-lg px-3 py-2 outline-none w-full sm:w-52 transition-colors"
-
+              className="bg-[#181825] border border-[#313244] focus:border-[#cba6f7] text-xs text-[#cdd6f4] rounded-lg px-3 py-2 min-h-[44px] outline-none flex-1 sm:flex-initial sm:w-52 min-w-0 transition-colors"
             />
             <button
               type="submit"
               disabled={!quickAddInput.trim()}
               aria-label="Add text card"
               title="Add text card"
-              className="tactile-btn p-2 bg-[#a6e3a1] hover:bg-[#94e2d5] text-[#11111b] rounded-lg disabled:opacity-30 disabled:hover:bg-[#a6e3a1]"
+              className="tactile-btn p-2 flex-shrink-0 bg-[#a6e3a1] hover:bg-[#94e2d5] text-[#11111b] rounded-lg disabled:opacity-30 disabled:hover:bg-[#a6e3a1]"
             >
               <Plus className="w-4 h-4" aria-hidden="true" />
             </button>
@@ -240,7 +239,7 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
           </button>
 
           {/* Search bar */}
-          <div className="relative w-36 sm:w-44">
+          <div className="relative flex-1 sm:flex-initial min-w-[140px] sm:w-44">
             <Search className="w-3.5 h-3.5 text-[#9399b2] absolute left-2.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
               type="text"
@@ -248,7 +247,7 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
               placeholder="Filter..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#181825] border border-[#313244] focus:border-[#cba6f7] text-xs text-[#cdd6f4] rounded-lg pl-8 pr-2.5 py-2 outline-none transition-colors"
+              className="w-full min-h-[44px] bg-[#181825] border border-[#313244] focus:border-[#cba6f7] text-xs text-[#cdd6f4] rounded-lg pl-8 pr-2.5 py-2 outline-none transition-colors"
             />
           </div>
 
@@ -307,7 +306,7 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
             handleFileUpload(e.dataTransfer.files);
           }
         }}
-        className={`min-h-[140px] p-3 md:p-4 rounded-xl border border-dashed transition-all flex flex-wrap content-start items-center gap-2.5 relative ${
+        className={`min-h-[140px] p-3 md:p-4 rounded-xl border border-dashed transition-all grid grid-cols-2 sm:flex sm:flex-wrap sm:content-start sm:items-center gap-2.5 relative ${
           isDragOverFiles
             ? 'border-[#a6e3a1] bg-[#a6e3a1]/10'
             : isOver
@@ -338,7 +337,7 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
         </SortableContext>
 
         {items.length === 0 && (
-          <div className="w-full py-8 flex flex-col items-center justify-center text-center gap-2 text-[#9399b2]">
+          <div className="col-span-2 w-full py-8 flex flex-col items-center justify-center text-center gap-2 text-[#9399b2]">
             <Upload className="w-8 h-8 opacity-40" aria-hidden="true" />
             <p className="text-sm font-medium">No items in the pool</p>
             <p className="text-xs text-[#a6adc8]">
@@ -348,7 +347,7 @@ export const UnrankedPool: React.FC<UnrankedPoolProps> = ({
         )}
 
         {items.length > 0 && filteredItems.length === 0 && (
-          <div className="w-full py-8 text-center text-xs text-[#9399b2]">
+          <div className="col-span-2 w-full py-8 text-center text-xs text-[#9399b2]">
             No items matching "{searchQuery}"
           </div>
         )}

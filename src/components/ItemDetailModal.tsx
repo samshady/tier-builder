@@ -86,7 +86,7 @@ const ItemDetailModalContent: React.FC<ItemDetailModalContentProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close item details"
-            className="p-1.5 rounded-lg text-[#a6adc8] hover:text-[#cdd6f4] hover:bg-[#313244] transition-colors"
+            className="min-w-[44px] min-h-[44px] flex items-center justify-center p-1.5 rounded-lg text-[#a6adc8] hover:text-[#cdd6f4] hover:bg-[#313244] transition-colors"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -115,9 +115,9 @@ const ItemDetailModalContent: React.FC<ItemDetailModalContentProps> = ({
               <button
                 type="button"
                 onClick={handleCopyText}
-                className="text-[11px] text-[#a6adc8] hover:text-[#cba6f7] flex items-center gap-1 transition-colors px-2 py-0.5 rounded bg-[#181825] border border-[#313244]"
+                className="min-h-[44px] text-xs text-[#a6adc8] hover:text-[#cba6f7] flex items-center gap-1.5 transition-colors px-3 py-1 rounded bg-[#181825] border border-[#313244]"
               >
-                {copied ? <Check className="w-3 h-3 text-[#a6e3a1]" aria-hidden="true" /> : <Copy className="w-3 h-3" aria-hidden="true" />}
+                {copied ? <Check className="w-3.5 h-3.5 text-[#a6e3a1]" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
                 <span>{copied ? 'Copied' : 'Copy Text'}</span>
               </button>
             </div>
@@ -129,7 +129,7 @@ const ItemDetailModalContent: React.FC<ItemDetailModalContentProps> = ({
               placeholder="Enter full item text..."
               className="w-full bg-[#181825] border border-[#313244] focus:border-[#cba6f7] rounded-xl p-3 text-sm text-[#cdd6f4] placeholder-[#9399b2] outline-none transition-colors leading-relaxed"
             />
-            <div className="mt-1 text-[11px] text-[#9399b2] text-right">
+            <div className="mt-1 text-xs text-[#9399b2] text-right">
               {title.length} characters
             </div>
           </div>
@@ -165,7 +165,7 @@ const ItemDetailModalContent: React.FC<ItemDetailModalContentProps> = ({
                     onClick={() => setColor(col)}
                     aria-label={`Set accent color to ${col}`}
                     style={{ backgroundColor: col }}
-                    className={`w-7 h-7 rounded-lg transition-transform ${
+                    className={`w-11 h-11 rounded-lg transition-transform ${
                       color === col ? 'ring-2 ring-white scale-110 shadow-md' : 'hover:scale-105 opacity-80'
                     }`}
                   />
@@ -175,7 +175,7 @@ const ItemDetailModalContent: React.FC<ItemDetailModalContentProps> = ({
                   value={color}
                   aria-label="Custom accent color"
                   onChange={(e) => setColor(e.target.value)}
-                  className="w-8 h-8 cursor-pointer bg-transparent rounded border border-[#313244]"
+                  className="w-11 h-11 cursor-pointer bg-transparent rounded border border-[#313244]"
                   title="Custom hex color"
                 />
               </div>

@@ -87,7 +87,7 @@ export const GauntletModal: React.FC<GauntletModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close gauntlet modal"
-          className="absolute top-4 right-4 p-2 text-[#a6adc8] hover:text-[#cdd6f4] rounded-lg hover:bg-[#313244] transition-colors"
+          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-[#a6adc8] hover:text-[#cdd6f4] rounded-lg hover:bg-[#313244] transition-colors"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
@@ -141,7 +141,7 @@ export const GauntletModal: React.FC<GauntletModalProps> = ({
                   {currentItem.title}
                 </span>
                 {currentItem.tag && (
-                  <span className="text-[11px] font-mono text-[#a6adc8] bg-[#313244] px-2 py-0.5 rounded">
+                  <span className="text-xs font-mono text-[#a6adc8] bg-[#313244] px-2 py-0.5 rounded">
                     {currentItem.tag}
                   </span>
                 )}
@@ -176,7 +176,7 @@ export const GauntletModal: React.FC<GauntletModalProps> = ({
                   {comparisonItem.title}
                 </span>
                 {comparisonItem.tag && (
-                  <span className="text-[11px] font-mono text-[#a6adc8] bg-[#313244] px-2 py-0.5 rounded">
+                  <span className="text-xs font-mono text-[#a6adc8] bg-[#313244] px-2 py-0.5 rounded">
                     {comparisonItem.tag}
                   </span>
                 )}

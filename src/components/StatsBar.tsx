@@ -42,7 +42,7 @@ export const StatsBar: React.FC<StatsBarProps> = ({ tiers, unrankedCount }) => {
       </div>
 
       {/* Pill summary */}
-      <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-mono">
+      <div className="flex flex-wrap items-center gap-2 pt-1 text-xs font-mono">
         {tiers.map((tier) => (
           <div key={tier.id} className="flex items-center gap-1.5 bg-[#1e1e2e] px-2 py-0.5 rounded border border-[#313244]">
             <span

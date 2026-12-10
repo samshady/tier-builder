@@ -93,7 +93,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close export modal"
-          className="absolute top-4 right-4 p-2 text-[#a6adc8] hover:text-[#cdd6f4] rounded-lg hover:bg-[#313244] transition-colors"
+          className="absolute top-4 right-4 min-w-[44px] min-h-[44px] flex items-center justify-center p-2 text-[#a6adc8] hover:text-[#cdd6f4] rounded-lg hover:bg-[#313244] transition-colors"
         >
           <X className="w-5 h-5" aria-hidden="true" />
         </button>
@@ -143,7 +143,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 <div>
                   <div className="font-display font-bold text-sm text-[#cdd6f4] flex items-center gap-2">
                     <span>Shareable URL</span>
-                    <span className="text-[10px] font-mono text-[#a6e3a1] bg-[#a6e3a1]/10 px-1.5 py-0.5 rounded">
+                    <span className="text-xs font-mono text-[#a6e3a1] bg-[#a6e3a1]/10 px-1.5 py-0.5 rounded">
                       {directShareUrl.length} chars
                     </span>
                   </div>
